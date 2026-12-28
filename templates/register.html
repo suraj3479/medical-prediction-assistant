@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - MediPredict{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+    </div>
+    
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100 py-5">
+            <div class="col-lg-5 col-md-7">
+                <div class="auth-card" data-aos="fade-up">
+                    <div class="auth-header text-center">
+                        <a href="{{ url_for('main.home') }}" class="auth-logo">
+                            <img src="https://img.icons8.com/?size=64&id=Gh9GDHiv1Y2v&format=png" alt="logo">
+                        </a>
+                        <h2>Create Account</h2>
+                        <p>Start your journey to better health predictions</p>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('auth.register') }}" class="auth-form">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Full Name" required>
+                            <label for="full_name"><i class="bi bi-person me-2"></i>Full Name</label>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                            <label for="username"><i class="bi bi-at me-2"></i>Username</label>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                            <label for="email"><i class="bi bi-envelope me-2"></i>Email Address</label>
+                        </div>
+                        
+                        <div class="form-floating mb-3 password-field">
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="6">
+                            <label for="password"><i class="bi bi-lock me-2"></i>Password</label>
+                            <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-floating mb-3 password-field">
+                            <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required minlength="6">
+                            <label for="confirm_password"><i class="bi bi-lock-fill me-2"></i>Confirm Password</label>
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirm_password')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-person-plus me-2"></i>Create Account
+                        </button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+                    
+                    <div class="auth-footer text-center">
+                        <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePassword(fieldId) {
+    const field = document.getElementById(fieldId);
+    const icon = field.parentElement.querySelector('.password-toggle i');
+    
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }
+}
+</script>
+{% endblock %}

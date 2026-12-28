@@ -1,0 +1,385 @@
+{% extends 'base.html' %}
+
+{% block title %}Health Prediction - MediPredict{% endblock %}
+
+{% block content %}
+<section class="prediction-section section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">AI Prediction</span>
+            <h2 class="section-title">Get Your <span class="gradient-text">Health Prediction</span></h2>
+            <p class="section-subtitle">Choose your prediction type and enter the required information</p>
+        </div>
+        
+        <!-- Prediction Type Tabs -->
+        <div class="prediction-tabs" data-aos="fade-up">
+            <ul class="nav nav-pills justify-content-center" id="predictionTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active"  id="clinical-tab" data-bs-toggle="pill" data-bs-target="#clinical" type="button">
+                        <img src="https://img.icons8.com/?size=48&id=13186&format=png" alt="Clinical">
+                        <span style="color: rgb(255, 0, 0);">Clinical Test Prediction</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link"  id="disease-tab"  data-bs-toggle="pill" data-bs-target="#disease" type="button">
+                        <img src="https://img.icons8.com/?size=48&id=doAVsmyCwyCT&format=png" alt="Disease">
+                        <span style="color: rgb(255, 0, 0);" >Disease Prediction</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="tab-content" id="predictionTabContent">
+            <!-- Clinical Test Prediction -->
+            <div class="tab-pane fade show active" id="clinical" role="tabpanel">
+                <div class="prediction-card" data-aos="fade-up">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <img src="https://img.icons8.com/?size=48&id=8uMD7PE2HQZ6&format=png" alt="Clinical">
+                        </div>
+                        <div>
+                            <h3>Clinical Test Recommendation</h3>
+                            <p>Select your symptoms to get recommended clinical tests</p>
+                        </div>
+                    </div>
+                    
+                    <form id="clinicalForm" class="prediction-form">
+                        <div class="symptoms-grid">
+                            <div class="symptom-item">
+                                <input type="checkbox" id="fever" name="fever" value="1">
+                                <label for="fever">
+                                    <img src="https://img.icons8.com/?size=100&id=XXOF1BslcZyc&format=png&color=000000" alt="Fever">
+                                    <span>Fever</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="cough" name="cough" value="1">
+                                <label for="cough">
+                                    <img src="https://img.icons8.com/?size=80&id=TC6aVCsUHdoJ&format=png" alt="Cough">
+                                    <span>Cough</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="fatigue" name="fatigue" value="1">
+                                <label for="fatigue">
+                                    <img src="https://img.icons8.com/fluency/32/sleeping-in-bed.png" alt="Fatigue">
+                                    <span>Fatigue</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="sob" name="sob" value="1">
+                                <label for="sob">
+                                    <img src="https://img.icons8.com/fluency/32/lungs.png" alt="SOB">
+                                    <span>Shortness of Breath</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="jaundice" name="jaundice" value="1">
+                                <label for="jaundice">
+                                    <img src="https://img.icons8.com/?size=80&id=5ZKEtq4BTanp&format=png" alt="Jaundice">
+                                    <span>Jaundice</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="abdominal_pain" name="abdominal_pain" value="1">
+                                <label for="abdominal_pain">
+                                    <img src="https://img.icons8.com/?size=80&id=n50tZDAlEKc7&format=png" alt="Abdominal Pain">
+                                    <span>Abdominal Pain</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="dizziness" name="dizziness" value="1">
+                                <label for="dizziness">
+                                    <img src="https://img.icons8.com/?size=48&id=upiBb96SghJs&format=png" alt="Dizziness">
+                                    <span>Dizziness</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="swelling" name="swelling" value="1">
+                                <label for="swelling">
+                                    <img src="https://img.icons8.com/?size=80&id=bo5wYRzQ1u5P&format=png" alt="Swelling">
+                                    <span>Swelling</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="night_sweats" name="night_sweats" value="1">
+                                <label for="night_sweats">
+                                    <img src="https://img.icons8.com/?size=80&id=osJAx3SR945f&format=png" alt="Night Sweats">
+                                    <span>Night Sweats</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="chest_pain" name="chest_pain" value="1">
+                                <label for="chest_pain">
+                                    <img src="https://img.icons8.com/fluency/32/heart-with-pulse.png" alt="Chest Pain">
+                                    <span>Chest Pain</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="dark_urine" name="dark_urine" value="1">
+                                <label for="dark_urine">
+                                    <img src="https://img.icons8.com/?size=48&id=81090&format=png" alt="Dark Urine">
+                                    <span>Dark Urine</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="loss_of_appetite" name="loss_of_appetite" value="1">
+                                <label for="loss_of_appetite">
+                                    <img src="https://img.icons8.com/fluency/32/no-food.png" alt="Loss of Appetite">
+                                    <span>Loss of Appetite</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="nausea" name="nausea" value="1">
+                                <label for="nausea">
+                                    <img src="https://img.icons8.com/?size=80&id=XZl4W12e1UiP&format=png" alt="Nausea">
+                                    <span>Nausea</span>
+                                </label>
+                            </div>
+                            <div class="symptom-item">
+                                <input type="checkbox" id="weight_loss" name="weight_loss" value="1">
+                                <label for="weight_loss">
+                                    <img src="https://img.icons8.com/fluency/32/scale.png" alt="Weight Loss">
+                                    <span>Weight Loss</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg predict-btn">
+                            <i class="bi bi-clipboard2-pulse me-2"></i>Get Test Recommendations
+                        </button>
+                    </form>
+                    
+                    <!-- Clinical Result -->
+                    <div id="clinicalResult" class="result-container" style="display: none;">
+                        <div class="result-card">
+                            <div class="result-icon">
+                                <img src="https://img.icons8.com/?size=48&id=QQwcfqZkWqUL&format=png" alt="Result">
+                            </div>
+                            <h4>Recommended Tests</h4>
+                            <div id="clinicalPrediction" class="result-value"></div>
+                            <p class="result-note">Based on your symptoms, we recommend the above clinical tests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Disease Prediction -->
+            <div class="tab-pane fade" id="disease" role="tabpanel">
+                <div class="prediction-card" data-aos="fade-up">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <img src="https://img.icons8.com/?size=80&id=lIjOYS10WPHg&format=png" alt="Disease">
+                        </div>
+                        <div>
+                            <h3>Disease Prediction</h3>
+                            <p>Enter your lab test results for disease prediction</p>
+                        </div>
+                    </div>
+                    
+                    <form id="diseaseForm" class="prediction-form">
+                        <div class="lab-values-grid">
+                            <div class="lab-input">
+                                <label for="hemoglobin">
+                                    <img src="https://img.icons8.com/?size=24&id=o3IIcB25x06Z&format=png" alt="">
+                                    Hemoglobin (g/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="hemoglobin" name="hemoglobin" placeholder="12-17" required>
+                                <span class="normal-range">Normal: 12-17 g/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="esr">
+                                    <img src="https://img.icons8.com/fluency/24/test-tube.png" alt="">
+                                    ESR (mm/hr)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="esr" name="esr" placeholder="0-20" required>
+                                <span class="normal-range">Normal: 0-20 mm/hr</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="alt">
+                                    <img src="https://img.icons8.com/?size=16&id=it0WAiEj623J&format=png" alt="">
+                                    ALT (U/L)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="alt" name="alt" placeholder="7-56" required>
+                                <span class="normal-range">Normal: 7-56 U/L</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="creatinine">
+                                    <img src="https://img.icons8.com/?size=24&id=20596&format=png" alt="">
+                                    Creatinine (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="creatinine" name="creatinine" placeholder="0.7-1.3" required>
+                                <span class="normal-range">Normal: 0.7-1.3 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="ldl">
+                                    <img src="https://img.icons8.com/?size=16&id=65533&format=png" alt="">
+                                    LDL (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="ldl" name="ldl" placeholder="<100" required>
+                                <span class="normal-range">Normal: <100 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="hdl">
+                                    <img src="https://img.icons8.com/?size=24&id=0YkjxNkJVh6m&format=png" alt="">
+                                    HDL (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="hdl" name="hdl" placeholder=">40" required>
+                                <span class="normal-range">Normal: >40 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="total_cholesterol">
+                                    <img src="https://img.icons8.com/fluency/24/hamburger.png" alt="">
+                                    Total Cholesterol (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="total_cholesterol" name="total_cholesterol" placeholder="<200" required>
+                                <span class="normal-range">Normal: <200 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="bun">
+                                    <img src="https://img.icons8.com/fluency/24/chemical-plant.png" alt="">
+                                    BUN (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="bun" name="bun" placeholder="7-20" required>
+                                <span class="normal-range">Normal: 7-20 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="bilirubin">
+                                    <img src="https://img.icons8.com/?size=16&id=MHfX5H71tRND&format=png" alt="">
+                                    Bilirubin (mg/dL)
+                                </label>
+                                <input type="number" step="0.1" min="0" max="1000.008" id="bilirubin" name="bilirubin" placeholder="0.1-1.2" required>
+                                <span class="normal-range">Normal: 0.1-1.2 mg/dL</span>
+                            </div>
+                            <div class="lab-input">
+                                <label for="platelet_count">
+                                    <img src="https://img.icons8.com/?size=16&id=DnsRuNXeswi4&format=png" alt="">
+                                    Platelet Count (×10³/µL)
+                                </label>
+                                <input type="number" step="1" min="0" max="1000.008" id="platelet_count" name="platelet_count" placeholder="150-400" required>
+                                <span class="normal-range">Normal: 150-400 ×10³/µL</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg predict-btn">
+                            <i class="bi bi-activity me-2"></i>Predict Disease
+                        </button>
+                    </form>
+                    
+                    <!-- Disease Result -->
+                    <div id="diseaseResult" class="result-container" style="display: none;">
+                        <div class="result-card disease-result">
+                            <div class="result-icon">
+                                <img src="https://img.icons8.com/?size=48&id=Tgrx2Hazfns4&format=png" alt="Result">
+                            </div>
+                            <h4>Predicted Condition</h4>
+                            <div id="diseasePrediction" class="result-value"></div>
+                            <p class="result-note">Based on your lab values, the predicted condition is shown above</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recommendation Button -->
+        <div id="recommendationSection" class="recommendation-section" style="display: none;" data-aos="fade-up">
+            <div class="recommendation-cta">
+                <div class="cta-content">
+                    <img src="https://img.icons8.com/?size=80&id=TSGqpZrEvLju&format=png" alt="Recommendations">
+                    <div>
+                        <h4>Get Personalized Recommendations</h4>
+                        <p>View detailed health recommendations and next steps based on your prediction results</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('prediction.recommendation') }}" class="btn btn-success btn-lg">
+                    <i class="bi bi-clipboard-heart me-2"></i>View Recommendations
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('clinicalForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+    btn.disabled = true;
+    
+    fetch('{{ url_for("prediction.predict_clinical") }}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        
+        if (data.success) {
+            document.getElementById('clinicalResult').style.display = 'block';
+            document.getElementById('clinicalPrediction').textContent = data.prediction;
+            document.getElementById('recommendationSection').style.display = 'block';
+            
+            // Scroll to result
+            document.getElementById('clinicalResult').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert('An error occurred. Please try again.');
+    });
+});
+
+document.getElementById('diseaseForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+    btn.disabled = true;
+    
+    fetch('{{ url_for("prediction.predict_disease") }}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        
+        if (data.success) {
+            document.getElementById('diseaseResult').style.display = 'block';
+            const predictionEl = document.getElementById('diseasePrediction');
+            predictionEl.textContent = data.prediction;
+            
+            // Add severity class
+            const resultCard = predictionEl.closest('.result-card');
+            resultCard.className = 'result-card disease-result ' + data.prediction.toLowerCase();
+            
+            document.getElementById('recommendationSection').style.display = 'block';
+            
+            // Scroll to result
+            document.getElementById('diseaseResult').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        alert('An error occurred. Please try again.');
+    });
+});
+</script>
+{% endblock %}

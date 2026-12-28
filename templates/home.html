@@ -1,0 +1,389 @@
+{% extends 'base.html' %}
+
+{% block title %}MediPredict - AI-Powered Health Prediction System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+    </div>
+    
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="bi bi-cpu"></i> AI-Powered Healthcare
+                    </span>
+                    <h1 class="hero-title">
+                        Intelligent <span class="gradient-text">Medical Prediction</span> System
+                    </h1>
+                    <p class="hero-subtitle">
+                        Harness the power of machine learning for early disease detection and personalized clinical test recommendations. Get accurate predictions based on your symptoms and lab results.
+                    </p>
+                    <div class="hero-buttons">
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('prediction.predict') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-clipboard2-pulse me-2"></i>Start Prediction
+                        </a>
+                        <a href="{{ url_for('prediction.history') }}" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-clock-history me-2"></i>View History
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>Get Started Free
+                        </a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-play-circle me-2"></i>Login
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">95%+</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">6+</span>
+                            <span class="stat-label">Diseases</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">14+</span>
+                            <span class="stat-label">Symptoms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <div class="card-pulse"></div>
+                        <img src="https://img.icons8.com/3d-fluency/500/medical-doctor.png" alt="Medical AI" class="hero-img">
+                        <div class="floating-badge badge-1">
+                            <img src="https://img.icons8.com/fluency/48/heart-with-pulse.png" alt="heart">
+                            <span>Heart Health</span>
+                        </div>
+                        <div class="floating-badge badge-2">
+                            <img src="https://img.icons8.com/fluency/48/test-tube.png" alt="test">
+                            <span>Lab Tests</span>
+                        </div>
+                        <div class="floating-badge badge-3">
+                            <img src="https://img.icons8.com/fluency/48/brain.png" alt="ai">
+                            <span>AI Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">About Us</span>
+            <h2 class="section-title">Revolutionizing Healthcare with <span class="gradient-text">AI Technology</span></h2>
+            <p class="section-subtitle">Our mission is to make healthcare more accessible and predictive through advanced machine learning algorithms.</p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <img src="https://img.icons8.com/fluency/96/goal.png" alt="Mission">
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To leverage artificial intelligence for early disease detection and provide personalized healthcare recommendations, making quality healthcare accessible to everyone.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <img src="https://img.icons8.com/fluency/96/visible.png" alt="Vision">
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>A world where preventive healthcare is the norm, enabled by AI-powered predictions that help individuals and healthcare providers make informed decisions.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <img src="https://img.icons8.com/fluency/96/innovation.png" alt="Approach">
+                    </div>
+                    <h3>Our Approach</h3>
+                    <p>We combine clinical expertise with cutting-edge machine learning models trained on extensive medical datasets to deliver accurate and reliable predictions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Features</span>
+            <h2 class="section-title">Comprehensive <span class="gradient-text">Health Analysis</span></h2>
+            <p class="section-subtitle">Our dual-phase prediction system provides complete health insights from symptoms to diagnosis.</p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <!-- Clinical Test Prediction -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="feature-card feature-clinical">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <img src="https://img.icons8.com/?size=48&id=13186&format=png" alt="Clinical Test">
+                        </div>
+                        <div class="feature-badge">Phase 1</div>
+                    </div>
+                    <h3>Clinical Test Prediction</h3>
+                    <p>Based on your symptoms, our AI recommends the most relevant clinical tests you should undergo.</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>14 Symptom Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Personalized Test Recommendations</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Instant Results</span>
+                        </div>
+                    </div>
+                    
+                    <div class="symptoms-preview">
+                        <span class="symptom-tag">Fever</span>
+                        <span class="symptom-tag">Cough</span>
+                        <span class="symptom-tag">Fatigue</span>
+                        <span class="symptom-tag">Chest Pain</span>
+                        <span class="symptom-tag">+10 more</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Disease Prediction -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="feature-card feature-disease">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <img src="https://img.icons8.com/?size=48&id=doAVsmyCwyCT&format=png" alt="Disease Prediction">
+                        </div>
+                        <div class="feature-badge">Phase 2</div>
+                    </div>
+                    <h3>Disease Prediction</h3>
+                    <p>Using your lab results, our AI predicts potential health conditions with high accuracy.</p>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>10 Lab Parameters Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>6 Disease Categories</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Random Forest Algorithm</span>
+                        </div>
+                    </div>
+                    
+                    <div class="disease-preview">
+                        <span class="disease-tag anaemia">Anaemia</span>
+                        <span class="disease-tag tb">TB</span>
+                        <span class="disease-tag cad">CAD</span>
+                        <span class="disease-tag hepatitis">Hepatitis</span>
+                        <span class="disease-tag ckd">CKD</span>
+                        <span class="disease-tag healthy">Healthy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Process</span>
+            <h2 class="section-title">How <span class="gradient-text">MediPredict</span> Works</h2>
+            <p class="section-subtitle">Simple, fast, and accurate health predictions in just a few steps.</p>
+        </div>
+        
+        <div class="process-timeline mt-5">
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-step">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">
+                            <img src="https://img.icons8.com/fluency/64/add-user-male.png" alt="Register">
+                        </div>
+                        <h4>Create Account</h4>
+                        <p>Sign up for free and create your personal health profile</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-step">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">
+                            <img src="https://img.icons8.com/fluency/64/checklist.png" alt="Input">
+                        </div>
+                        <h4>Enter Data</h4>
+                        <p>Input your symptoms or lab test results accurately</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-step">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">
+                            <img src="https://img.icons8.com/fluency/64/artificial-intelligence.png" alt="Analysis">
+                        </div>
+                        <h4>AI Analysis</h4>
+                        <p>Our ML models analyze your data in real-time</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-step">
+                        <div class="step-number">04</div>
+                        <div class="step-icon">
+                            <img src="https://img.icons8.com/?size=60&id=DXNqXpTuOYm0&format=png" alt="Results">
+                        </div>
+                        <h4>Get Results</h4>
+                        <p>Receive predictions and personalized recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lab Parameters Section -->
+<section class="parameters-section section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Parameters</span>
+            <h2 class="section-title">Lab Values We <span class="gradient-text">Analyze</span></h2>
+            <p class="section-subtitle">Our disease prediction model analyzes key biomarkers for accurate diagnosis.</p>
+        </div>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/?size=48&id=uHokh4xPtHYH&format=png" alt="Hemoglobin">
+                    </div>
+                    <h5>Hemoglobin</h5>
+                    <span class="param-range">12-17 g/dL</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="150">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/fluency/48/test-tube.png" alt="ESR">
+                    </div>
+                    <h5>ESR</h5>
+                    <span class="param-range">0-20 mm/hr</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/?size=60&id=pRD5dqYl3HUH&format=png" alt="ALT">
+                    </div>
+                    <h5>ALT</h5>
+                    <span class="param-range">7-56 U/L</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="250">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/?size=50&id=V6nNP8AGjjcH&format=png" alt="Creatinine">
+                    </div>
+                    <h5>Creatinine</h5>
+                    <span class="param-range">0.7-1.3 mg/dL</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/?size=48&id=cPJTvqEzTYvb&format=png" alt="LDL">
+                    </div>
+                    <h5>LDL</h5>
+                    <span class="param-range">&lt;100 mg/dL</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="350">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/fluency/48/good-quality.png" alt="HDL">
+                    </div>
+                    <h5>HDL</h5>
+                    <span class="param-range">&gt;40 mg/dL</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/fluency/48/hamburger.png" alt="Cholesterol">
+                    </div>
+                    <h5>Total Cholesterol</h5>
+                    <span class="param-range">&lt;200 mg/dL</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6" data-aos="zoom-in" data-aos-delay="450">
+                <div class="param-card">
+                    <div class="param-icon">
+                        <img src="https://img.icons8.com/fluency/48/chemical-plant.png" alt="BUN">
+                    </div>
+                    <h5>BUN</h5>
+                    <span class="param-range">7-20 mg/dL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section section-padding">
+    <div class="container">
+        <div class="cta-card" data-aos="zoom-in">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2>Ready to Get Your Health Prediction?</h2>
+                    <p>Start your journey towards proactive healthcare with AI-powered predictions.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('prediction.predict') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-clipboard2-pulse me-2"></i>Start Now
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg">
+                        <i class="bi bi-person-plus me-2"></i>Get Started Free
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

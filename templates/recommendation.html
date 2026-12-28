@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block title %}Health Recommendations - MediPredict{% endblock %}
+
+{% block content %}
+<section class="recommendation-page section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">Recommendations</span>
+            <h2 class="section-title">Your Personalized <span class="gradient-text">Health Recommendations</span></h2>
+            <p class="section-subtitle">Based on your recent predictions, here are tailored recommendations for you</p>
+        </div>
+        
+        {% if clinical_rec or disease_rec %}
+        <div class="row g-4">
+            {% if clinical_rec %}
+            <!-- Clinical Test Recommendations -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="rec-card clinical-rec">
+                    <div class="rec-header">
+                        <div class="rec-icon">
+                            <img src="https://img.icons8.com/?size=48&id=13186&format=png" alt="Clinical">
+                        </div>
+                        <div>
+                            <h3>Clinical Test Recommendations</h3>
+                            <span class="rec-prediction">Recommended: {{ clinical_rec.prediction }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rec-body">
+                        <div class="rec-description">
+                            <p>{{ clinical_rec.description }}</p>
+                        </div>
+                        
+                        <div class="rec-section">
+                            <h5><i class="bi bi-clipboard2-check"></i> Recommended Tests</h5>
+                            <ul class="rec-list tests-list">
+                                {% for test in clinical_rec.tests %}
+                                <li>
+                                    <img src="https://img.icons8.com/?size=48&id=13186&format=png" alt="">
+                                    {{ test }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        
+                        <div class="rec-section">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Precautions</h5>
+                            <ul class="rec-list precautions-list">
+                                {% for precaution in clinical_rec.precautions %}
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    {{ precaution }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        
+                        <div class="rec-section">
+                            <h5><i class="bi bi-arrow-right-circle"></i> Next Steps</h5>
+                            <ul class="rec-list steps-list">
+                                {% for step in clinical_rec.next_steps %}
+                                <li>
+                                    <span class="step-number">{{ loop.index }}</span>
+                                    {{ step }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    {% if clinical_symptoms %}
+                    <div class="rec-footer">
+                        <h6>Your Reported Symptoms:</h6>
+                        <div class="symptom-tags">
+                            {% for key, value in clinical_symptoms.items() %}
+                                {% if value == 1 %}
+                                <span class="tag">{{ key.replace('_', ' ') }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if disease_rec %}
+            <!-- Disease Recommendations -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="rec-card disease-rec {{ disease_rec.prediction.lower() }}">
+                    <div class="rec-header">
+                        <div class="rec-icon">
+                            <img src="https://img.icons8.com/?size=48&id=13213&format=png" alt="Disease">
+                        </div>
+                        <div>
+                            <h3>Disease Management Plan</h3>
+                            <span class="rec-prediction {{ disease_rec.prediction.lower() }}">Condition: {{ disease_rec.prediction }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="severity-indicator {{ disease_rec.severity.lower() }}">
+                        <span class="severity-label">Severity Level:</span>
+                        <span class="severity-value">{{ disease_rec.severity }}</span>
+                    </div>
+                    
+                    <div class="rec-body">
+                        <div class="rec-description">
+                            <p>{{ disease_rec.description }}</p>
+                        </div>
+                        
+                        <div class="rec-section">
+                            <h5><i class="bi bi-prescription2"></i> Medical Recommendations</h5>
+                            <ul class="rec-list medical-list">
+                                {% for rec in disease_rec.recommendations %}
+                                <li>
+                                    <i class="bi bi-capsule-pill"></i>
+                                    {{ rec }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        
+                        <div class="rec-section">
+                            <h5><i class="bi bi-heart-pulse"></i> Lifestyle Modifications</h5>
+                            <ul class="rec-list lifestyle-list">
+                                {% for item in disease_rec.lifestyle %}
+                                <li>
+                                    <i class="bi bi-check-lg"></i>
+                                    {{ item }}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        
+                        <div class="follow-up-box">
+                            <div class="follow-up-icon">
+                                <img src="https://img.icons8.com/?size=64&id=0i2S1CKgaGYj&format=png" alt="Follow Up">
+                            </div>
+                            <div class="follow-up-content">
+                                <h6>Follow-up Recommendation</h6>
+                                <p>{{ disease_rec.follow_up }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if disease_labs %}
+                    <div class="rec-footer">
+                        <h6>Your Lab Values:</h6>
+                        <div class="lab-summary-mini">
+                            {% for key, value in disease_labs.items() %}
+                            <div class="lab-mini-item">
+                                <span class="lab-name">{{ key }}</span>
+                                <span class="lab-value">{{ value }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Disclaimer -->
+        <div class="disclaimer-box" data-aos="fade-up">
+            <div class="disclaimer-icon">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div class="disclaimer-content">
+                <h5>Medical Disclaimer</h5>
+                <p>The recommendations provided are generated by an AI system and are for informational purposes only. They should not be considered as medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for proper medical guidance and before making any health-related decisions.</p>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons text-center" data-aos="fade-up">
+            <a href="{{ url_for('prediction.predict') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle me-2"></i>New Prediction
+            </a>
+            <a href="{{ url_for('prediction.history') }}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-clock-history me-2"></i>View History
+            </a>
+            <button onclick="window.print()" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-printer me-2"></i>Print Report
+            </button>
+        </div>
+        
+        {% else %}
+        <!-- No Predictions -->
+        <div class="empty-state" data-aos="fade-up">
+            <div class="empty-icon">
+                <img src="https://img.icons8.com/fluency/128/treatment-plan.png" alt="No Recommendations">
+            </div>
+            <h3>No Recent Predictions</h3>
+            <p>Make a prediction first to receive personalized health recommendations.</p>
+            <a href="{{ url_for('prediction.predict') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-clipboard2-pulse me-2"></i>Start Prediction
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

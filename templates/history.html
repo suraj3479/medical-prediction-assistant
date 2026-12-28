@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction History - MediPredict{% endblock %}
+
+{% block content %}
+<section class="history-section section-padding">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="section-badge">History</span>
+            <h2 class="section-title">Your <span class="gradient-text">Prediction History</span></h2>
+            <p class="section-subtitle">Track all your past health predictions and results</p>
+        </div>
+        
+        {% if predictions %}
+        <!-- Filter Tabs -->
+        <div class="history-filters" data-aos="fade-up">
+            <button class="filter-btn active" data-filter="all">
+                <i class="bi bi-grid-3x3-gap"></i> All
+            </button>
+            <button class="filter-btn" data-filter="clinical_test">
+                <i class="bi bi-clipboard2-pulse"></i> Clinical Tests
+            </button>
+            <button class="filter-btn" data-filter="disease_prediction">
+                <i class="bi bi-activity"></i> Disease Predictions
+            </button>
+        </div>
+        
+        <div class="history-timeline" data-aos="fade-up">
+            {% for prediction in predictions %}
+            <div class="history-item" data-type="{{ prediction.type }}">
+                <div class="history-card {% if prediction.type == 'clinical_test' %}clinical{% else %}disease{% endif %}">
+                    <div class="history-header">
+                        <div class="history-icon">
+                            {% if prediction.type == 'clinical_test' %}
+                            <img src="https://img.icons8.com/?size=48&id=Pb43Dt2vjSQO&format=png" alt="Clinical Test">
+                            {% else %}
+                            <img src="https://img.icons8.com/?size=100&id=zBKcaO2I943J&format=png&color=000000" alt="Disease">
+                            {% endif %}
+                        </div>
+                        <div class="history-meta">
+                            <h4>{% if prediction.type == 'clinical_test' %}Clinical Test Recommendation{% else %}Disease Prediction{% endif %}</h4>
+                            <span class="history-date">
+                                <i class="bi bi-calendar3"></i>
+                                {{ prediction.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                            </span>
+                        </div>
+                        <div class="history-badge">
+                            <span class="badge {% if prediction.type == 'clinical_test' %}bg-primary{% else %}bg-success{% endif %}">
+                                {{ prediction.type.replace('_', ' ').title() }}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="history-result">
+                        <div class="result-label">Prediction Result:</div>
+                        <div class="result-value {{ prediction.prediction.lower() if prediction.type == 'disease_prediction' else '' }}">
+                            {{ prediction.prediction }}
+                        </div>
+                    </div>
+                    
+                    <div class="history-details">
+                        <button class="btn btn-outline-primary btn-sm toggle-details">
+                            <i class="bi bi-chevron-down"></i> View Input Data
+                        </button>
+                        <div class="input-data" style="display: none;">
+                            {% if prediction.type == 'clinical_test' %}
+                            <div class="symptoms-summary">
+                                <h6>Symptoms Reported:</h6>
+                                <div class="symptom-tags">
+                                    {% for key, value in prediction.input_data.items() %}
+                                        {% if value == 1 %}
+                                        <span class="symptom-tag active">{{ key.replace('_', ' ') }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="lab-summary">
+                                <h6>Lab Values:</h6>
+                                <div class="lab-grid">
+                                    {% for key, value in prediction.input_data.items() %}
+                                    <div class="lab-item">
+                                        <span class="lab-name">{{ key }}</span>
+                                        <span class="lab-value">{{ value }}</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% else %}
+        <div class="empty-state" data-aos="fade-up">
+            <div class="empty-icon">
+                <img src="https://img.icons8.com/fluency/128/empty-box.png" alt="No History">
+            </div>
+            <h3>No Predictions Yet</h3>
+            <p>You haven't made any predictions yet. Start by analyzing your symptoms or lab results.</p>
+            <a href="{{ url_for('prediction.predict') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-clipboard2-pulse me-2"></i>Make Your First Prediction
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Filter functionality
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const filter = this.dataset.filter;
+        
+        document.querySelectorAll('.history-item').forEach(item => {
+            if (filter === 'all' || item.dataset.type === filter) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+});
+
+// Toggle details
+document.querySelectorAll('.toggle-details').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const details = this.nextElementSibling;
+        const icon = this.querySelector('i');
+        
+        if (details.style.display === 'none') {
+            details.style.display = 'block';
+            icon.classList.remove('bi-chevron-down');
+            icon.classList.add('bi-chevron-up');
+            this.innerHTML = '<i class="bi bi-chevron-up"></i> Hide Input Data';
+        } else {
+            details.style.display = 'none';
+            icon.classList.remove('bi-chevron-up');
+            icon.classList.add('bi-chevron-down');
+            this.innerHTML = '<i class="bi bi-chevron-down"></i> View Input Data';
+        }
+    });
+});
+</script>
+{% endblock %}
